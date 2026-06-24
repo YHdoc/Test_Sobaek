@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자존감 명언집 | Mindful Green</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="매 10초마다 당신의 자존감을 채워줄 깊이 있는 명언들을 만나보세요.">
+    <meta property="og:title" content="자존감 명언집 | Mindful Green">
+    <meta property="og:description" content="자신을 사랑하고 존중하기 위한 아름다운 영감의 공간.">
+    
+    <!-- Google Fonts: Cormorant Garamond (English Serif), Noto Serif KR (Korean Serif), Inter (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color-1: #0a1c12;
+            --bg-color-2: #0e291a;
+            --bg-color-3: #050e09;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f0fdf4;
+            --text-secondary: #a7f3d0;
+            --accent-green: #34d399;
+            --font-english: 'Cormorant Garamond', serif;
+            --font-korean: 'Noto Serif KR', serif;
+            --font-ui: 'Inter', sans-serif;
+            --transition-speed: 0.8s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background: radial-gradient(circle at 50% 50%, var(--bg-color-2) 0%, var(--bg-color-1) 60%, var(--bg-color-3) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ambient Glowing Background Blobs */
+        .glowing-blob {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.06) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 100%);
+            filter: blur(60px);
+            z-index: 1;
+            pointer-events: none;
+            animation: float 25s infinite ease-in-out alternate;
+        }
+
+        .blob-1 {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(5%, 10%) scale(1.1);
+            }
+            100% {
+                transform: translate(-5%, -5%) scale(0.9);
+            }
+        }
+
+        /* Layout Container */
+        .container {
+            width: 100%;
+            max-width: 720px;
+            padding: 24px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* App Title */
+        h1 {
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            margin-bottom: 32px;
+            opacity: 0.8;
+            text-align: center;
+            font-family: var(--font-ui);
+            text-shadow: 0 0 10px rgba(52, 211, 153, 0.3);
+        }
+
+        /* Glassmorphic Quote Card */
+        .quote-card {
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px) saturate(120%);
+            -webkit-backdrop-filter: blur(20px) saturate(120%);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 56px 48px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 380px;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Decorative Quote Icon */
+        .quote-icon {
+            position: absolute;
+            top: 36px;
+            left: 40px;
+            font-family: var(--font-english);
+            font-size: 6rem;
+            line-height: 0;
+            color: rgba(52, 211, 153, 0.08);
+            user-select: none;
+        }
+
+        /* Quote Contents with Transition States */
+        .quote-content {
+            transition: opacity var(--transition-speed) cubic-bezier(0.25, 1, 0.5, 1),
+                        transform var(--transition-speed) cubic-bezier(0.25, 1, 0.5, 1);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quote-content.exiting {
+            opacity: 0;
+            transform: translateY(-15px);
+        }
+
+        .quote-content.entering {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        /* English Quote text */
+        .quote-en {
+            font-family: var(--font-english);
+            font-size: 1.8rem;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        /* Korean translation text */
+        .quote-ko {
+            font-family: var(--font-korean);
+            font-size: 1.25rem;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 28px;
+            word-break: keep-all;
+        }
+
+        /* Author signature */
+        .quote-author {
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        /* Progress Bar (Timer) */
+        .progress-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-green);
+            box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+            transition: width 0.1s linear;
+        }
+
+        /* Control Panel */
+        .controls {
+            margin-top: 36px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(52, 211, 153, 0.4);
+            color: var(--accent-green);
+            transform: scale(1.08);
+            box-shadow: 0 0 15px rgba(52, 211, 153, 0.15);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-toggle svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* Tooltip style for copy confirmation */
+        .tooltip {
+            position: absolute;
+            bottom: -45px;
+            background: rgba(10, 28, 18, 0.9);
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-family: var(--font-ui);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .tooltip.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer Info */
+        footer {
+            margin-top: 48px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.05em;
+            text-align: center;
+            font-family: var(--font-ui);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .quote-card {
+                padding: 48px 24px;
+                min-height: 420px;
+            }
+            .quote-en {
+                font-size: 1.45rem;
+            }
+            .quote-ko {
+                font-size: 1.05rem;
+            }
+            .btn {
+                width: 48px;
+                height: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient glowing backgrounds -->
+    <div class="glowing-blob blob-1"></div>
+    <div class="glowing-blob blob-2"></div>
+
+    <div class="container">
+        <h1>Mindful Self-Esteem</h1>
+
+        <!-- Main Card -->
+        <div class="quote-card" id="quote-card">
+            <span class="quote-icon">“</span>
+            
+            <div class="quote-content" id="quote-container">
+                <p class="quote-en" id="quote-en">Loading...</p>
+                <p class="quote-ko" id="quote-ko">불러오는 중...</p>
+                <p class="quote-author" id="quote-author">-</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- Prev Button -->
+            <button class="btn" id="btn-prev" aria-label="이전 명언">
+                <svg viewBox="0 0 24 24">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                </svg>
+            </button>
+
+            <!-- Play/Pause Toggle -->
+            <button class="btn btn-toggle" id="btn-toggle" aria-label="일시정지/재생">
+                <svg id="icon-pause" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+                <svg id="icon-play" viewBox="0 0 24 24" style="display: none;">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </button>
+
+            <!-- Next Button -->
+            <button class="btn" id="btn-next" aria-label="다음 명언">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </button>
+
+            <!-- Copy Button -->
+            <button class="btn" id="btn-copy" aria-label="명언 복사하기">
+                <svg viewBox="0 0 24 24">
+                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                </svg>
+                <div class="tooltip" id="copy-tooltip">복사되었습니다</div>
+            </button>
+        </div>
+
+        <footer>
+            &copy; 2026 Mindful Green. Designed for self-love.
+        </footer>
+    </div>
+
+    <script>
+        // 10 Famous Self-Esteem Quotes
+        const quotes = [
+            {
+                en: "To love oneself is the beginning of a lifelong romance.",
+                ko: "자신을 사랑하는 것이 평생의 로맨스의 시작이다.",
+                author: "Oscar Wilde"
+            },
+            {
+                en: "What you think of yourself is much more important than what others think of you.",
+                ko: "타인이 당신을 어떻게 보느냐보다, 스스로를 어떻게 보느냐가 훨씬 중요하다.",
+                author: "Seneca"
+            },
+            {
+                en: "No one can make you feel inferior without your consent.",
+                ko: "당신의 동의 없이는 그 누구도 당신에게 열등감을 느끼게 할 수 없다.",
+                author: "Eleanor Roosevelt"
+            },
+            {
+                en: "Be yourself; everyone else is already taken.",
+                ko: "너 자신이 되어라. 다른 사람들은 이미 다 차있다.",
+                author: "Oscar Wilde"
+            },
+            {
+                en: "Love yourself first and everything else falls into line.",
+                ko: "먼저 자신을 사랑하라. 그러면 다른 모든 것들이 제자리를 찾을 것이다.",
+                author: "Lucille Ball"
+            },
+            {
+                en: "You yourself, as much as anybody in the entire universe, deserve your love and affection.",
+                ko: "우주 전체를 통틀어 그 누구보다도 너 자신이야말로 네 사랑을 받을 자격이 있다.",
+                author: "Buddha"
+            },
+            {
+                en: "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
+                ko: "끊임없이 당신을 다른 무언가로 만들려 하는 세상에서 온전한 자기 자신이 되는 것은 가장 위대한 성취다.",
+                author: "Ralph Waldo Emerson"
+            },
+            {
+                en: "The worst loneliness is to not be comfortable with yourself.",
+                ko: "가장 끔찍한 외로움은 스스로를 편안하게 느끼지 못하는 것이다.",
+                author: "Mark Twain"
+            },
+            {
+                en: "Wanting to be someone else is a waste of the person you are.",
+                ko: "다른 사람이 되기를 원하는 것은 지금의 당신 자신을 낭비하는 것이다.",
+                author: "Kurt Cobain"
+            },
+            {
+                en: "Act as if what you do makes a difference. It does.",
+                ko: "당신이 하는 일이 세상을 바꾼다는 듯이 행동하라. 실제로 그러하다.",
+                author: "William James"
+            }
+        ];
+
+        let currentIndex = 0;
+        let isPlaying = true;
+        let timer = null;
+        let progress = 0;
+        const INTERVAL_DURATION = 10000; // 10 seconds
+        const UPDATE_INTERVAL = 100; // Update progress bar every 100ms
+
+        // DOM elements
+        const quoteContainer = document.getElementById('quote-container');
+        const quoteEn = document.getElementById('quote-en');
+        const quoteKo = document.getElementById('quote-ko');
+        const quoteAuthor = document.getElementById('quote-author');
+        const progressBar = document.getElementById('progress-bar');
+        
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnToggle = document.getElementById('btn-toggle');
+        const btnCopy = document.getElementById('btn-copy');
+        
+        const iconPause = document.getElementById('icon-pause');
+        const iconPlay = document.getElementById('icon-play');
+        const copyTooltip = document.getElementById('copy-tooltip');
+
+        // Initialize App
+        function init() {
+            displayQuote(0);
+            startTimer();
+            setupEventListeners();
+        }
+
+        // Display quote with animations
+        function displayQuote(index) {
+            // Apply exit transition class
+            quoteContainer.classList.remove('entering');
+            quoteContainer.classList.add('exiting');
+            
+            setTimeout(() => {
+                // Change text when text is hidden
+                const item = quotes[index];
+                quoteEn.textContent = item.en;
+                quoteKo.textContent = item.ko;
+                quoteAuthor.textContent = `— ${item.author}`;
+                
+                // Trigger entry transition class
+                quoteContainer.classList.remove('exiting');
+                quoteContainer.classList.add('entering');
+                
+                setTimeout(() => {
+                    quoteContainer.classList.remove('entering');
+                }, 50);
+            }, 400); // matches transition duration in CSS (halfway through the transition)
+        }
+
+        // Timer control
+        function startTimer() {
+            if (timer) clearInterval(timer);
+            progress = 0;
+            progressBar.style.width = '0%';
+            
+            if (isPlaying) {
+                timer = setInterval(() => {
+                    progress += (UPDATE_INTERVAL / INTERVAL_DURATION) * 100;
+                    if (progress >= 100) {
+                        progress = 0;
+                        nextQuote();
+                    }
+                    progressBar.style.width = `${progress}%`;
+                }, UPDATE_INTERVAL);
+            }
+        }
+
+        function stopTimer() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function nextQuote() {
+            currentIndex = (currentIndex + 1) % quotes.length;
+            displayQuote(currentIndex);
+            if (isPlaying) startTimer();
+        }
+
+        function prevQuote() {
+            currentIndex = (currentIndex - 1 + quotes.length) % quotes.length;
+            displayQuote(currentIndex);
+            if (isPlaying) startTimer();
+        }
+
+        // Toggle Play/Pause
+        function togglePlayPause() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                iconPause.style.display = 'block';
+                iconPlay.style.display = 'none';
+                startTimer();
+            } else {
+                iconPause.style.display = 'none';
+                iconPlay.style.display = 'block';
+                stopTimer();
+            }
+        }
+
+        // Copy quote to clipboard
+        function copyToClipboard() {
+            const currentQuote = quotes[currentIndex];
+            const textToCopy = `"${currentQuote.en}"\n(${currentQuote.ko})\n— ${currentQuote.author}`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showTooltip();
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+            });
+        }
+
+        function showTooltip() {
+            copyTooltip.classList.add('show');
+            setTimeout(() => {
+                copyTooltip.classList.remove('show');
+            }, 2000);
+        }
+
+        // Event listeners
+        function setupEventListeners() {
+            btnNext.addEventListener('click', () => {
+                nextQuote();
+            });
+
+            btnPrev.addEventListener('click', () => {
+                prevQuote();
+            });
+
+            btnToggle.addEventListener('click', () => {
+                togglePlayPause();
+            });
+
+            btnCopy.addEventListener('click', () => {
+                copyToClipboard();
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    nextQuote();
+                } else if (e.key === 'ArrowLeft') {
+                    prevQuote();
+                } else if (e.key === ' ') {
+                    e.preventDefault(); // Prevent page scroll
+                    togglePlayPause();
+                }
+            });
+        }
+
+        // Run app
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
